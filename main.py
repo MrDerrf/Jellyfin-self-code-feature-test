@@ -8,3 +8,6 @@
 #     8. sort the list by size and take the 10 biggest
 #     9. pick out every video over 10 GB
 #     10. print this library's results
+library = {"Movies": "/home/mrderrf/test-library/movies", "TV": "/home/mrderrf/test-library/tv", "Youtube": "/home/mrderrf/test-library/youtube"}
+for kind, name in library.items():
+    print(f"{kind}: {name}")

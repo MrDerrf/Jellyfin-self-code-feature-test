@@ -1,3 +1,5 @@
+from pathlib import Path
+Video_Extensions = [".mkv", ".mp4", ".avi"]
 # 1. make a dictionary of library names and their folder paths
 # 2. for each library in the dictionary:
 #     3. make an empty list to hold this library's videos
@@ -9,5 +11,10 @@
 #     9. pick out every video over 10 GB
 #     10. print this library's results
 library = {"Movies": "/home/mrderrf/test-library/movies", "TV": "/home/mrderrf/test-library/tv", "Youtube": "/home/mrderrf/test-library/youtube"}
-for kind, name in library.items():
-    print(f"{kind}: {name}")
+for kind, path in library.items():
+    print(f"{kind}: {path}")
+    listed = []
+    for file in Path(path).rglob("*"):
+      if file.suffix.lower() in Video_Extensions:
+        listed.append((file.name, file.stat().st_size))
+    print(listed)

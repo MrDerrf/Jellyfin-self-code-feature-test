@@ -14,7 +14,12 @@ library = {"Movies": "/home/mrderrf/test-library/movies", "TV": "/home/mrderrf/t
 for kind, path in library.items():
     print(f"{kind}: {path}")
     listed = []
+    size_total = 0
     for file in Path(path).rglob("*"):
       if file.suffix.lower() in Video_Extensions:
         listed.append((file.name, file.stat().st_size))
+        size_total += file.stat().st_size
+    converted_total = round(size_total/1024**3, 1)
     print(listed)
+    total_listed = len(listed)
+    print(f"Videos: {total_listed}, Total Size: {converted_total}")
